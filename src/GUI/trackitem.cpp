@@ -27,6 +27,10 @@ ToolTip TrackItem::info(bool extended) const
 		tt.insert(tr("Date"), l.toString(date.date(), QLocale::ShortFormat)
 		  + " " + date.time().toString("h:mm:ss"));
 	}
+	for (int i = 0; i < _properties.size(); i++) {
+		const KV<QString, QString> &p = _properties.at(i);
+		tt.insert(p.key(), p.value().toHtmlEscaped().replace('\n', "<br/>"));
+	}
 	if (!_links.isEmpty()) {
 		QString links;
 		for (int i = 0; i < _links.size(); i++) {
@@ -58,6 +62,7 @@ TrackItem::TrackItem(const Track &track, Map *map, QGraphicsItem *parent)
 	_desc = track.description();
 	_comment = track.comment();
 	_links = track.links();
+	_properties = track.properties();
 	_date = track.date();
 	_time = track.time();
 	_movingTime = track.movingTime();

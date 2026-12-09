@@ -9,6 +9,7 @@
 #include <QDebug>
 #include "common/hash.h"
 #include "common/coordinates.h"
+#include "common/kv.h"
 #include "link.h"
 #include "style.h"
 
@@ -31,6 +32,8 @@ public:
 	const QString &symbol() const {return _symbol;}
 	const QVector<QString> &images() const {return _images;}
 	const QVector<Link> &links() const {return _links;}
+	const QVector<KV<QString, QString> > &properties() const
+	  {return _properties;}
 	const QDateTime &timestamp() const {return _timestamp;}
 	qreal elevation() const {return _elevation;}
 	const PointStyle &style() const {return _style;}
@@ -51,6 +54,8 @@ public:
 	void setElevation(qreal elevation) {_elevation = elevation;}
 	void addImage(const QString &path) {_images.append(path);}
 	void addLink(const Link &link) {_links.append(link);}
+	void setProperties(const QVector<KV<QString, QString> > &properties)
+	  {_properties = properties;}
 	void setStyle(const PointStyle &style) {_style = style;}
 	void setVideo(const QString &path) {_video = path;}
 
@@ -78,6 +83,7 @@ private:
 	QString _video;
 	QVector<QString> _images;
 	QVector<Link> _links;
+	QVector<KV<QString, QString> > _properties;
 	QDateTime _timestamp;
 	qreal _elevation;
 	PointStyle _style;

@@ -2,6 +2,7 @@
 #define TRACKITEM_H
 
 #include <QDateTime>
+#include "common/kv.h"
 #include "pathitem.h"
 
 class Map;
@@ -21,6 +22,7 @@ private:
 	qreal _time;
 	qreal _movingTime;
 	bool _video;
+	QVector<KV<QString, QString> > _properties;
 };
 
 #endif // TRACKITEM_H

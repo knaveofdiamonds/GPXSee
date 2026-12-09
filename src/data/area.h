@@ -3,6 +3,7 @@
 
 #include <QString>
 #include <QList>
+#include "common/kv.h"
 #include "common/polygon.h"
 #include "style.h"
 
@@ -26,6 +27,8 @@ public:
 
 	const QString &name() const {return _name;}
 	const QString &description() const {return _desc;}
+	const QVector<KV<QString, QString> > &properties() const
+	  {return _properties;}
 	const QList<Polygon> &polygons() const {return _polygons;}
 	const RectC &boundingRect() const {return _boundingRect;}
 	const PolygonStyle &style() const {return _style;}
@@ -49,12 +52,15 @@ public:
 
 	void setName(const QString &name) {_name = name;}
 	void setDescription(const QString &desc) {_desc = desc;}
+	void setProperties(const QVector<KV<QString, QString> > &properties)
+	  {_properties = properties;}
 	void setStyle(const PolygonStyle &style) {_style = style;}
 
 private:
 	QList<Polygon> _polygons;
 	QString _name;
 	QString _desc;
+	QVector<KV<QString, QString> > _properties;
 	PolygonStyle _style;
 	RectC _boundingRect;
 };

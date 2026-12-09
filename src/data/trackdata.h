@@ -4,6 +4,7 @@
 #include <QList>
 #include <QVector>
 #include <QString>
+#include "common/kv.h"
 #include "trackpoint.h"
 #include "link.h"
 #include "style.h"
@@ -24,6 +25,8 @@ public:
 	const QString &description() const {return _desc;}
 	const QString &comment() const {return _comment;}
 	const QVector<Link> &links() const {return _links;}
+	const QVector<KV<QString, QString> > &properties() const
+	  {return _properties;}
 	const LineStyle &style() const {return _style;}
 	const QString &file() const {return _file;}
 	bool isVideo() const {return _video;}
@@ -32,6 +35,8 @@ public:
 	void setDescription(const QString &desc) {_desc = desc;}
 	void setComment(const QString &comment) {_comment = comment;}
 	void addLink(const Link &link) {_links.append(link);}
+	void setProperties(const QVector<KV<QString, QString> > &properties)
+	  {_properties = properties;}
 	void setStyle(const LineStyle &style) {_style = style;}
 	void setFile(const QString &path) {_file = path;}
 	void markVideo(bool mark) {_video = mark;}
@@ -42,6 +47,7 @@ private:
 	QString _comment;
 	QString _file;
 	QVector<Link> _links;
+	QVector<KV<QString, QString> > _properties;
 	LineStyle _style;
 	bool _video;
 };

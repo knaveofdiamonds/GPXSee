@@ -1,5 +1,6 @@
 #include <QJsonDocument>
 #include <QJsonArray>
+#include <QSet>
 #include "map/crs.h"
 #include "geojsonparser.h"
 
@@ -24,6 +25,51 @@ static int markerSize(const QString &str)
 		return MARKER_SIZE_LARGE;
 	else
 		return -1;
+}
+
+/*
+ * Feature properties other than the names/descriptions, styles and coordinate
+ * properties handled below are arbitrary data, shown as key/value pairs.
+ */
+static bool isKnownProperty(const QString &key)
+{
+	static const QSet<QString> known = {"name", "title", "description",
+	  "stroke", "stroke-opacity", "stroke-width", "fill", "fill-opacity",
+	  "marker-color", "marker-symbol", "marker-size", "coordinateProperties"};
+
+	return known.contains(key);
+}
+
+static QString propertyValue(const QJsonValue &value)
+{
+	if (value.isString())
+		return value.toString();
+	else if (value.isNull() || value.isUndefined())
+		return QString();
+	else {
+		/* Numbers, booleans, arrays and objects as (compact) JSON */
+		QJsonArray array;
+		array.append(value);
+		QByteArray json(QJsonDocument(array).toJson(QJsonDocument::Compact));
+		return QString::fromUtf8(json.mid(1, json.size() - 2));
+	}
+}
+
+static QVector<KV<QString, QString> > extraProperties(const QJsonObject &o)
+{
+	QVector<KV<QString, QString> > list;
+
+	for (QJsonObject::const_iterator it = o.constBegin(); it != o.constEnd();
+	  ++it) {
+		if (isKnownProperty(it.key()))
+			continue;
+
+		QString value(propertyValue(it.value()));
+		if (!value.isEmpty())
+			list.append(KV<QString, QString>(it.key(), value));
+	}
+
+	return list;
 }
 
 static void setAreaProperties(Area &area, const QJsonValue &properties)
@@ -54,6 +100,8 @@ static void setAreaProperties(Area &area, const QJsonValue &properties)
 			fillColor.setAlphaF(o["fill-opacity"].toDouble());
 		else
 			fillColor.setAlphaF(0.6f);
+
+		area.setProperties(extraProperties(o));
 	}
 
 	area.setStyle(PolygonStyle(fillColor, strokeColor, strokeWidth));
@@ -80,6 +128,8 @@ static void setTrackProperties(TrackData &track, const QJsonValue &properties)
 			color.setAlphaF(o["stroke-opacity"].toDouble());
 		if (o["stroke-width"].isDouble())
 			width = o["stroke-width"].toDouble();
+
+		track.setProperties(extraProperties(o));
 	}
 
 	track.setStyle(LineStyle(color, width, Qt::SolidLine));
@@ -107,6 +157,8 @@ static void setWaypointProperties(Waypoint &waypoint,
 			waypoint.setSymbol(o["marker-symbol"].toString());
 		if (o["marker-size"].isString())
 			size = markerSize(o["marker-size"].toString());
+
+		waypoint.setProperties(extraProperties(o));
 	}
 
 	waypoint.setStyle(PointStyle(color, size));

@@ -58,6 +58,10 @@ ToolTip WaypointItem::info(bool extended) const
 	if (!_waypoint.phone().isEmpty())
 		tt.insert(QCoreApplication::translate("WaypointItem", "Phone"),
 		  _waypoint.phone());
+	for (int i = 0; i < _waypoint.properties().size(); i++) {
+		const KV<QString, QString> &p = _waypoint.properties().at(i);
+		tt.insert(p.key(), p.value().toHtmlEscaped().replace('\n', "<br/>"));
+	}
 	if (!_waypoint.links().isEmpty()) {
 		QString links;
 		for (int i = 0; i < _waypoint.links().size(); i++) {

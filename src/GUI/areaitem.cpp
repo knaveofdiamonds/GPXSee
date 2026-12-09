@@ -20,6 +20,10 @@ ToolTip AreaItem::info(bool extended) const
 	if (!_area.description().isEmpty())
 		tt.insert(QCoreApplication::translate("PolygonItem", "Description"),
 		  _area.description());
+	for (int i = 0; i < _area.properties().size(); i++) {
+		const KV<QString, QString> &p = _area.properties().at(i);
+		tt.insert(p.key(), p.value().toHtmlEscaped().replace('\n', "<br/>"));
+	}
 
 	return tt;
 }

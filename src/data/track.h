@@ -35,6 +35,8 @@ public:
 	const QString &description() const {return _data.description();}
 	const QString &comment() const {return _data.comment();}
 	const QVector<Link> &links() const {return _data.links();}
+	const QVector<KV<QString, QString> > &properties() const
+	  {return _data.properties();}
 	const LineStyle &style() const {return _data.style();}
 	const QString &file() const {return _data.file();}
 	bool isVideo() const {return _data.isVideo();}
